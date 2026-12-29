@@ -63,6 +63,7 @@ public class ProfileFragment extends Fragment {
                 return;
             }
             binding.nameText.setText(user.name);
+            binding.avatarText.setText(user.name.substring(0, 1).toUpperCase());
             binding.emailText.setText(user.email);
             binding.phoneText.setText("+" + user.phoneNumber);
         });

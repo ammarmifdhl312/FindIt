@@ -16,12 +16,14 @@ import java.util.List;
 public class TextRowAdapter extends RecyclerView.Adapter<TextRowAdapter.Holder> {
 
     public static class Row {
+        final int icon;
         final String title;
         final String subtitle;
         final Runnable onClick;
         final Runnable onDelete; // null = tiada butang delete
 
-        public Row(String title, String subtitle, Runnable onClick, Runnable onDelete) {
+        public Row(int icon, String title, String subtitle, Runnable onClick, Runnable onDelete) {
+            this.icon = icon;
             this.title = title;
             this.subtitle = subtitle;
             this.onClick = onClick;
@@ -46,6 +48,7 @@ public class TextRowAdapter extends RecyclerView.Adapter<TextRowAdapter.Holder> 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Row row = rows.get(position);
+        holder.binding.icon.setImageResource(row.icon);
         holder.binding.titleText.setText(row.title);
         holder.binding.subtitleText.setText(row.subtitle);
         holder.binding.getRoot().setOnClickListener(v -> row.onClick.run());

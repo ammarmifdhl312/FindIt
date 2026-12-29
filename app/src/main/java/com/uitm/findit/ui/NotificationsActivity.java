@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.Query;
+import com.uitm.findit.R;
 import com.uitm.findit.adapter.TextRowAdapter;
 import com.uitm.findit.model.AppNotification;
 import com.uitm.findit.util.DateUtils;
@@ -33,7 +34,7 @@ public class NotificationsActivity extends BaseListActivity {
         for (DataSnapshot child : snapshot.getChildren()) {
             AppNotification n = child.getValue(AppNotification.class);
             if (n == null) continue;
-            rows.add(0, new TextRowAdapter.Row(n.title, n.body + "\n" + DateUtils.formatTime(n.createdAt),
+            rows.add(0, new TextRowAdapter.Row(R.drawable.ic_bell_blue, n.title, n.body + "\n" + DateUtils.formatTime(n.createdAt),
                     () -> { if (n.itemId != null) openItem(n.itemId); },
                     () -> child.getRef().removeValue()));
         }

@@ -31,6 +31,7 @@ import com.uitm.findit.util.MapUtils;
 import com.uitm.findit.util.Notifier;
 import com.uitm.findit.util.PhoneUtils;
 import com.uitm.findit.util.QrUtils;
+import com.uitm.findit.util.UiUtils;
 
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.overlay.Marker;
@@ -156,9 +157,11 @@ public class ItemDetailActivity extends AppCompatActivity {
         binding.photo.setVisibility(photo == null ? View.GONE : View.VISIBLE);
         binding.photo.setImageBitmap(photo);
         binding.titleText.setText(item.title);
-        binding.statusText.setText((found ? "FOUND" : "LOST") + "  |  " + item.status.toUpperCase());
-        binding.infoText.setText(item.category + "\n" + (found ? "Found on " : "Lost on ")
-                + DateUtils.format(item.dateReported) + "\nPosted by " + item.postedByName);
+        UiUtils.showType(binding.typeText, item.type);
+        UiUtils.showItemStatus(binding.statusText, item.status);
+        binding.categoryText.setText(item.category);
+        binding.dateText.setText((found ? "Found on " : "Lost on ") + DateUtils.format(item.dateReported));
+        binding.posterText.setText("Posted by " + item.postedByName);
         binding.descriptionText.setText(item.description);
         renderMap();
 
@@ -199,7 +202,8 @@ public class ItemDetailActivity extends AppCompatActivity {
 
     private void addClaimRow(Claim claim) {
         RowClaimBinding row = RowClaimBinding.inflate(getLayoutInflater(), binding.claimsList, true);
-        row.nameText.setText(claim.claimantName + "  |  " + claim.status.toUpperCase());
+        row.nameText.setText(claim.claimantName);
+        UiUtils.showClaimStatus(row.statusText, claim.status);
         row.answerText.setText("Answer: " + claim.answerGiven);
         boolean matches = item.secretAnswer != null && claim.answerGiven != null
                 && item.secretAnswer.equals(HashUtils.hashAnswer(itemId, claim.answerGiven));

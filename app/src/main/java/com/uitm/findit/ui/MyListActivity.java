@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.Query;
+import com.uitm.findit.R;
 import com.uitm.findit.adapter.ItemAdapter;
 import com.uitm.findit.adapter.TextRowAdapter;
 import com.uitm.findit.model.Claim;
@@ -53,8 +54,8 @@ public class MyListActivity extends BaseListActivity {
             } else {
                 Claim claim = child.getValue(Claim.class);
                 if (claim == null) continue;
-                rows.add(0, new TextRowAdapter.Row(claim.itemTitle,
-                        claim.status.toUpperCase() + "  |  " + DateUtils.formatTime(claim.createdAt),
+                rows.add(0, new TextRowAdapter.Row(R.drawable.ic_check, claim.itemTitle,
+                        claim.status.toUpperCase() + " \u2022 " + DateUtils.formatTime(claim.createdAt),
                         () -> openItem(claim.itemId), null));
             }
         }

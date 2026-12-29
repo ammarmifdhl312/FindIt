@@ -13,6 +13,7 @@ import com.uitm.findit.databinding.RowItemBinding;
 import com.uitm.findit.model.Item;
 import com.uitm.findit.util.DateUtils;
 import com.uitm.findit.util.ImageUtils;
+import com.uitm.findit.util.UiUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,12 +46,11 @@ public class ItemAdapter extends RecyclerView.Adapter<ItemAdapter.Holder> {
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Item item = items.get(position);
-        boolean lost = Item.LOST.equals(item.type);
         RowItemBinding b = holder.binding;
         b.titleText.setText(item.title);
-        b.infoText.setText(item.category + "  |  " + DateUtils.format(item.dateReported));
-        b.typeText.setText((lost ? "LOST" : "FOUND") + (Item.OPEN.equals(item.status) ? "" : "  |  " + item.status.toUpperCase()));
-        b.typeText.setTextColor(b.getRoot().getContext().getColor(lost ? R.color.lost : R.color.found));
+        b.infoText.setText(item.category + " \u2022 " + DateUtils.format(item.dateReported));
+        UiUtils.showType(b.typeText, item.type);
+        UiUtils.showItemStatus(b.statusText, item.status);
 
         Bitmap photo = thumbnail(item);
         if (photo != null) b.photo.setImageBitmap(photo);

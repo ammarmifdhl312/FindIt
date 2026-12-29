@@ -4,48 +4,76 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:focusableInTouchMode="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginTop="8dp"
-        android:hint="@string/search_items"
-        app:startIconDrawable="@drawable/ic_search"
-        app:endIconMode="clear_text">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/search_input"
+        android:orientation="vertical"
+        android:background="@drawable/bg_header"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="22dp">
+        <TextView
+            android:id="@+id/greeting_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:text="@string/hello" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/primary_soft"
+            android:textSize="14sp"
+            android:text="@string/lost_something_or_found_something" />
+        <EditText
+            android:id="@+id/search_input"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_field"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="10dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
             android:inputType="text"
-            android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:imeOptions="actionSearch"
+            android:maxLines="1"
+            android:textSize="15sp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/text_secondary"
+            android:hint="@string/search_items" />
+    </LinearLayout>
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/type_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
         app:singleSelection="true"
         app:selectionRequired="true">
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_all"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.FindIt.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/all"
             android:checked="true" />
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_lost"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.FindIt.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/lost" />
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_found"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.FindIt.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/found" />
@@ -54,21 +82,32 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="4dp"
         android:baselineAligned="false">
         <Spinner
             android:id="@+id/category_spinner"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="44dp"
             android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_spinner"
+            android:paddingStart="6dp"
+            android:paddingEnd="30dp"
             android:entries="@array/category_filters"
             android:contentDescription="@string/filter_by_category" />
         <Spinner
             android:id="@+id/date_spinner"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="44dp"
             android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_spinner"
+            android:paddingStart="6dp"
+            android:paddingEnd="30dp"
             android:entries="@array/date_filters"
             android:contentDescription="@string/filter_by_date" />
     </LinearLayout>
@@ -81,12 +120,18 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
+            android:paddingTop="4dp"
             android:paddingBottom="16dp" />
         <TextView
             android:id="@+id/empty_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_empty"
+            android:drawablePadding="12dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
             android:text="@string/no_items_found"
             android:visibility="gone" />
         <ProgressBar

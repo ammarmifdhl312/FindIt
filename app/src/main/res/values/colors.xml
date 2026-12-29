@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#1F3A8A</color>
-    <color name="primary_container">#DBE4FF</color>
+    <color name="primary_container">#E3EAFD</color>
+    <color name="primary_soft">#D3DEFF</color>
     <color name="accent">#F59E0B</color>
     <color name="lost">#B91C1C</color>
+    <color name="lost_bg">#FDE8E8</color>
     <color name="found">#15803D</color>
-    <color name="surface_grey">#EEF1F6</color>
+    <color name="found_bg">#E2F5E8</color>
+    <color name="claimed">#92400E</color>
+    <color name="claimed_bg">#FEF3C7</color>
+    <color name="background">#F4F6FB</color>
+    <color name="surface_grey">#EAEEF5</color>
+    <color name="line">#DDE3ED</color>
+    <color name="text_secondary">#56627A</color>
     <color name="icon">#475569</color>
     <color name="icon_light">#94A3B8</color>
     <color name="white">#FFFFFF</color>

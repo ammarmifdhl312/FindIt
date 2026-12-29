@@ -13,6 +13,7 @@
     <string name="delete">Delete</string>
     <string name="delete_post">Delete post</string>
     <string name="description">Description</string>
+    <string name="details">Details</string>
     <string name="edit_post">Edit post</string>
     <string name="edit_profile">Edit profile</string>
     <string name="filter_by_category">Filter by category</string>
@@ -23,6 +24,7 @@
     <string name="found">Found</string>
     <string name="full_name">Full name</string>
     <string name="gallery">Gallery</string>
+    <string name="hello">Hello!</string>
     <string name="home">Home</string>
     <string name="i_already_have_an_account">I already have an account</string>
     <string name="i_found_an_item">I found an item</string>
@@ -31,10 +33,12 @@
     <string name="i_lost_an_item">I lost an item</string>
     <string name="item_name">Item name</string>
     <string name="item_photo">Item photo</string>
+    <string name="join_the_uitm_lost_and_found_community">Join the UiTM lost and found community</string>
     <string name="log_in">Log in</string>
     <string name="log_out">Log out</string>
     <string name="lost">Lost</string>
     <string name="lost_and_found_for_uitm">Lost and found for UiTM</string>
+    <string name="lost_something_or_found_something">Lost something, or found something?</string>
     <string name="map">Map</string>
     <string name="move_the_map_until_the_pin_is_on_the_rig">Move the map until the pin is on the right spot</string>
     <string name="my_claims">My claims</string>
@@ -46,11 +50,12 @@
     <string name="nothing_here_yet">Nothing here yet</string>
     <string name="notifications">Notifications</string>
     <string name="password">Password</string>
+    <string name="photo">Photo</string>
     <string name="pick_on_map">Pick on map</string>
     <string name="post">Post</string>
     <string name="profile">Profile</string>
+    <string name="proof_of_ownership">Proof of ownership</string>
     <string name="qr_code">QR code</string>
-    <string name="red_lost_green_found">Red: lost   Green: found</string>
     <string name="reject">Reject</string>
     <string name="save">Save</string>
     <string name="scan">Scan</string>
@@ -69,6 +74,7 @@
     <string name="whatsapp_finder">WhatsApp finder</string>
     <string name="whatsapp_number">WhatsApp number</string>
     <string name="whatsapp_owner">WhatsApp owner</string>
+    <string name="when_and_where">When and where</string>
     <string name="your_answer">Your answer</string>
     <string name="your_number_stays_private_until_a_claim">Your number stays private until a claim is approved. When you send a claim, the finder can see it.</string>
 

@@ -10,6 +10,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.Query;
+import com.uitm.findit.R;
 import com.uitm.findit.adapter.TextRowAdapter;
 import com.uitm.findit.databinding.DialogTagBinding;
 import com.uitm.findit.model.QrTag;
@@ -44,7 +45,7 @@ public class MyTagsActivity extends BaseListActivity {
         for (DataSnapshot child : snapshot.getChildren()) {
             QrTag tag = child.getValue(QrTag.class);
             if (tag == null) continue;
-            rows.add(new TextRowAdapter.Row(tag.label, "Created " + DateUtils.format(tag.createdAt),
+            rows.add(new TextRowAdapter.Row(R.drawable.ic_qr_blue, tag.label, "Created " + DateUtils.format(tag.createdAt),
                     () -> openTag(tag), () -> confirmDelete(tag)));
         }
         adapter.submit(rows);
