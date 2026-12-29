@@ -5,42 +5,47 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.LatLng;
-import com.uitm.findit.R;
 import com.uitm.findit.databinding.ActivityPickLocationBinding;
+import com.uitm.findit.util.MapUtils;
+
+import org.osmdroid.api.IGeoPoint;
+import org.osmdroid.util.GeoPoint;
 
 /** Gerakkan peta sampai pin di tengah berada di tempat yang betul. */
 public class PickLocationActivity extends AppCompatActivity {
     public static final String EXTRA_LAT = "lat";
     public static final String EXTRA_LNG = "lng";
-    private GoogleMap map;
+    private ActivityPickLocationBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ActivityPickLocationBinding binding = ActivityPickLocationBinding.inflate(getLayoutInflater());
+        binding = ActivityPickLocationBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        LatLng start = getIntent().hasExtra(EXTRA_LAT)
-                ? new LatLng(getIntent().getDoubleExtra(EXTRA_LAT, 0), getIntent().getDoubleExtra(EXTRA_LNG, 0))
-                : MapFragment.DEFAULT_LOCATION;
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
-        if (mapFragment != null) {
-            mapFragment.getMapAsync(googleMap -> {
-                map = googleMap;
-                map.moveCamera(CameraUpdateFactory.newLatLngZoom(start, 17f));
-                binding.confirmButton.setEnabled(true);
-            });
-        }
+        GeoPoint start = getIntent().hasExtra(EXTRA_LAT)
+                ? new GeoPoint(getIntent().getDoubleExtra(EXTRA_LAT, 0), getIntent().getDoubleExtra(EXTRA_LNG, 0))
+                : MapUtils.DEFAULT_LOCATION;
+        MapUtils.setup(binding.map, start, 18);
+
         binding.confirmButton.setOnClickListener(v -> {
-            LatLng target = map.getCameraPosition().target;
+            IGeoPoint centre = binding.map.getMapCenter();
             setResult(RESULT_OK, new Intent()
-                    .putExtra(EXTRA_LAT, target.latitude)
-                    .putExtra(EXTRA_LNG, target.longitude));
+                    .putExtra(EXTRA_LAT, centre.getLatitude())
+                    .putExtra(EXTRA_LNG, centre.getLongitude()));
             finish();
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        binding.map.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        binding.map.onPause();
+        super.onPause();
     }
 }

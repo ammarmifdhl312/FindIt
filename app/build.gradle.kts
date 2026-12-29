@@ -1,14 +1,6 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("com.google.gms.google-services")
-}
-
-// Baca MAPS_API_KEY dari local.properties (fail ni tak masuk GitHub)
-val localProps = Properties().apply {
-    val f = rootProject.file("local.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -21,7 +13,6 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-        manifestPlaceholders["MAPS_API_KEY"] = localProps.getProperty("MAPS_API_KEY", "")
     }
 
     buildFeatures {
@@ -47,8 +38,8 @@ dependencies {
     implementation("com.google.firebase:firebase-database")
     implementation("com.google.firebase:firebase-messaging")
 
-    // Google Maps dan GPS
-    implementation("com.google.android.gms:play-services-maps:19.0.0")
+    // Peta OpenStreetMap (percuma, tanpa API key) dan GPS
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
     implementation("com.google.android.gms:play-services-location:21.3.0")
 
     // Scan dan jana QR code

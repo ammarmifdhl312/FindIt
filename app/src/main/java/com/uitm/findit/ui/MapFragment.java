@@ -1,6 +1,5 @@
 package com.uitm.findit.ui;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -13,40 +12,35 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.Marker;
-import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
-import com.uitm.findit.R;
 import com.uitm.findit.databinding.FragmentMapBinding;
 import com.uitm.findit.model.Item;
 import com.uitm.findit.util.Db;
 import com.uitm.findit.util.LocationHelper;
+import com.uitm.findit.util.MapUtils;
+
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.overlay.Marker;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Peta: pin merah = lost, pin hijau = found. Tekan pin untuk buka item. */
 public class MapFragment extends Fragment {
-    /** UiTM Shah Alam, dipakai kalau lokasi user tak ada. */
-    static final LatLng DEFAULT_LOCATION = new LatLng(3.0698, 101.5037);
-
-    private GoogleMap map;
+    private FragmentMapBinding binding;
     private Query query;
-    private DataSnapshot latest;
+    private final List<Marker> pins = new ArrayList<>();
 
     private final ActivityResultLauncher<String[]> permission =
-            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), r -> showMyLocation());
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), r -> goToMyLocation());
 
     private final ValueEventListener listener = new ValueEventListener() {
         @Override
         public void onDataChange(@NonNull DataSnapshot snapshot) {
-            latest = snapshot;
-            drawPins();
+            drawPins(snapshot);
         }
 
         @Override
@@ -57,27 +51,15 @@ public class MapFragment extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        return FragmentMapBinding.inflate(inflater, container, false).getRoot();
+        binding = FragmentMapBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
-        SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.map);
-        if (mapFragment == null) return;
-        mapFragment.getMapAsync(googleMap -> {
-            if (!isAdded()) return;
-            map = googleMap;
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_LOCATION, 14f));
-            map.setOnMarkerClickListener(marker -> {
-                Intent intent = new Intent(requireContext(), ItemDetailActivity.class);
-                intent.putExtra(ItemDetailActivity.EXTRA_ITEM_ID, (String) marker.getTag());
-                startActivity(intent);
-                return true;
-            });
-            drawPins();
-            if (LocationHelper.hasPermission(requireContext())) showMyLocation();
-            else permission.launch(LocationHelper.PERMISSIONS);
-        });
+        MapUtils.setup(binding.map, MapUtils.DEFAULT_LOCATION, 16);
+        binding.locationButton.setOnClickListener(v -> askLocation());
+        askLocation();
     }
 
     @Override
@@ -88,6 +70,18 @@ public class MapFragment extends Fragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        binding.map.onResume();
+    }
+
+    @Override
+    public void onPause() {
+        binding.map.onPause();
+        super.onPause();
+    }
+
+    @Override
     public void onStop() {
         query.removeEventListener(listener);
         super.onStop();
@@ -95,34 +89,42 @@ public class MapFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        map = null;
         super.onDestroyView();
+        pins.clear();
+        binding = null;
     }
 
-    private void drawPins() {
-        if (map == null || latest == null) return;
-        map.clear();
-        for (DataSnapshot child : latest.getChildren()) {
+    private void drawPins(DataSnapshot snapshot) {
+        if (binding == null) return;
+        binding.map.getOverlays().removeAll(pins);
+        pins.clear();
+        for (DataSnapshot child : snapshot.getChildren()) {
             Item item = child.getValue(Item.class);
             if (item == null || Item.RETURNED.equals(item.status)) continue;
-            float colour = Item.LOST.equals(item.type)
-                    ? BitmapDescriptorFactory.HUE_RED : BitmapDescriptorFactory.HUE_GREEN;
-            Marker marker = map.addMarker(new MarkerOptions()
-                    .position(new LatLng(item.latitude, item.longitude))
-                    .title(item.title)
-                    .icon(BitmapDescriptorFactory.defaultMarker(colour)));
-            if (marker != null) marker.setTag(item.itemId);
+            Marker pin = MapUtils.createPin(binding.map,
+                    new GeoPoint(item.latitude, item.longitude), Item.LOST.equals(item.type));
+            pin.setOnMarkerClickListener((marker, map) -> {
+                Intent intent = new Intent(requireContext(), ItemDetailActivity.class);
+                intent.putExtra(ItemDetailActivity.EXTRA_ITEM_ID, item.itemId);
+                startActivity(intent);
+                return true;
+            });
+            pins.add(pin);
         }
+        binding.map.getOverlays().addAll(pins);
+        binding.map.invalidate();
     }
 
-    @SuppressLint("MissingPermission")
-    private void showMyLocation() {
-        if (map == null || !LocationHelper.hasPermission(requireContext())) return;
-        map.setMyLocationEnabled(true);
+    private void askLocation() {
+        if (LocationHelper.hasPermission(requireContext())) goToMyLocation();
+        else permission.launch(LocationHelper.PERMISSIONS);
+    }
+
+    private void goToMyLocation() {
+        if (binding == null || !LocationHelper.hasPermission(requireContext())) return;
         LocationHelper.getCurrent(requireContext(), location -> {
-            if (map == null || location == null) return;
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(
-                    new LatLng(location.getLatitude(), location.getLongitude()), 16f));
+            if (binding == null || location == null) return;
+            binding.map.getController().animateTo(new GeoPoint(location.getLatitude(), location.getLongitude()));
         });
     }
 }

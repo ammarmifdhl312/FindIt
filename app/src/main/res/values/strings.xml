@@ -38,6 +38,7 @@
     <string name="map">Map</string>
     <string name="move_the_map_until_the_pin_is_on_the_rig">Move the map until the pin is on the right spot</string>
     <string name="my_claims">My claims</string>
+    <string name="my_location">My location</string>
     <string name="my_posts">My posts</string>
     <string name="my_qr_tags">My QR tags</string>
     <string name="no_items_found">No items found</string>

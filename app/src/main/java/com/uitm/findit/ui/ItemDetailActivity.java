@@ -1,5 +1,6 @@
 package com.uitm.findit.ui;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
@@ -10,11 +11,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -31,9 +27,13 @@ import com.uitm.findit.util.DateUtils;
 import com.uitm.findit.util.Db;
 import com.uitm.findit.util.HashUtils;
 import com.uitm.findit.util.ImageUtils;
+import com.uitm.findit.util.MapUtils;
 import com.uitm.findit.util.Notifier;
 import com.uitm.findit.util.PhoneUtils;
 import com.uitm.findit.util.QrUtils;
+
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.overlay.Marker;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,7 +48,7 @@ public class ItemDetailActivity extends AppCompatActivity {
     private ActivityItemDetailBinding binding;
     private String itemId;
     private Item item;
-    private GoogleMap map;
+    private Marker pin;
     private DatabaseReference itemRef;
     private Query claimsQuery;
     private final List<Claim> claims = new ArrayList<>();
@@ -89,6 +89,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         }
     };
 
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -102,13 +103,20 @@ public class ItemDetailActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         itemRef = Db.items().child(itemId);
 
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
-        if (mapFragment != null) {
-            mapFragment.getMapAsync(googleMap -> {
-                map = googleMap;
-                renderMap();
-            });
-        }
+        MapUtils.setup(binding.map, MapUtils.DEFAULT_LOCATION, 17);
+        binding.map.setOnTouchListener((v, event) -> true); // peta statik supaya skrin senang di-scroll
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (binding != null) binding.map.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        if (binding != null) binding.map.onPause();
+        super.onPause();
     }
 
     @Override
@@ -166,11 +174,12 @@ public class ItemDetailActivity extends AppCompatActivity {
     }
 
     private void renderMap() {
-        if (map == null || item == null) return;
-        LatLng position = new LatLng(item.latitude, item.longitude);
-        map.clear();
-        map.addMarker(new MarkerOptions().position(position));
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom(position, 16f));
+        GeoPoint position = new GeoPoint(item.latitude, item.longitude);
+        binding.map.getOverlays().remove(pin);
+        pin = MapUtils.createPin(binding.map, position, Item.LOST.equals(item.type));
+        binding.map.getOverlays().add(pin);
+        binding.map.getController().setCenter(position);
+        binding.map.invalidate();
     }
 
     private void renderForPoster(boolean found) {
