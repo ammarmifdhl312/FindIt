@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add">Add</string>
+    <string name="all">All</string>
+    <string name="app_name">Find-It</string>
+    <string name="approve">Approve</string>
+    <string name="ask_something_only_the_real_owner_knows">Ask something only the real owner knows, and do not mention the answer in the description.</string>
+    <string name="category">Category</string>
+    <string name="claim_this_item">Claim this item</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="create_an_account">Create an account</string>
+    <string name="date">Date</string>
+    <string name="delete">Delete</string>
+    <string name="delete_post">Delete post</string>
+    <string name="description">Description</string>
+    <string name="edit_post">Edit post</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="filter_by_category">Filter by category</string>
+    <string name="filter_by_date">Filter by date</string>
+    <string name="find_it">Find-It</string>
+    <string name="find_it_logo">Find-It logo</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="found">Found</string>
+    <string name="full_name">Full name</string>
+    <string name="gallery">Gallery</string>
+    <string name="home">Home</string>
+    <string name="i_already_have_an_account">I already have an account</string>
+    <string name="i_found_an_item">I found an item</string>
+    <string name="i_found_this_item">I found this item</string>
+    <string name="i_got_it_back">I got it back</string>
+    <string name="i_lost_an_item">I lost an item</string>
+    <string name="item_name">Item name</string>
+    <string name="item_photo">Item photo</string>
+    <string name="log_in">Log in</string>
+    <string name="log_out">Log out</string>
+    <string name="lost">Lost</string>
+    <string name="lost_and_found_for_uitm">Lost and found for UiTM</string>
+    <string name="map">Map</string>
+    <string name="move_the_map_until_the_pin_is_on_the_rig">Move the map until the pin is on the right spot</string>
+    <string name="my_claims">My claims</string>
+    <string name="my_posts">My posts</string>
+    <string name="my_qr_tags">My QR tags</string>
+    <string name="no_items_found">No items found</string>
+    <string name="no_location_yet">No location yet</string>
+    <string name="nothing_here_yet">Nothing here yet</string>
+    <string name="notifications">Notifications</string>
+    <string name="password">Password</string>
+    <string name="pick_on_map">Pick on map</string>
+    <string name="post">Post</string>
+    <string name="profile">Profile</string>
+    <string name="qr_code">QR code</string>
+    <string name="red_lost_green_found">Red: lost   Green: found</string>
+    <string name="reject">Reject</string>
+    <string name="save">Save</string>
+    <string name="scan">Scan</string>
+    <string name="search_items">Search items</string>
+    <string name="secret_answer">Secret answer</string>
+    <string name="secret_question">Secret question</string>
+    <string name="share_or_print">Share or print</string>
+    <string name="show_handover_qr">Show handover QR</string>
+    <string name="sign_up">Sign up</string>
+    <string name="take_photo">Take photo</string>
+    <string name="title">Title</string>
+    <string name="uitm_email">UiTM email</string>
+    <string name="use_gps">Use GPS</string>
+    <string name="use_this_location">Use this location</string>
+    <string name="welcome_to_find_it">Welcome to Find-It</string>
+    <string name="whatsapp_finder">WhatsApp finder</string>
+    <string name="whatsapp_number">WhatsApp number</string>
+    <string name="whatsapp_owner">WhatsApp owner</string>
+    <string name="your_answer">Your answer</string>
+    <string name="your_number_stays_private_until_a_claim">Your number stays private until a claim is approved. When you send a claim, the finder can see it.</string>
+
+    <string-array name="categories">
+        <item>Student card</item>
+        <item>Wallet</item>
+        <item>Phone</item>
+        <item>Keys</item>
+        <item>Laptop</item>
+        <item>Bag</item>
+        <item>Clothing</item>
+        <item>Documents</item>
+        <item>Others</item>
+    </string-array>
+    <string-array name="category_filters">
+        <item>All categories</item>
+        <item>Student card</item>
+        <item>Wallet</item>
+        <item>Phone</item>
+        <item>Keys</item>
+        <item>Laptop</item>
+        <item>Bag</item>
+        <item>Clothing</item>
+        <item>Documents</item>
+        <item>Others</item>
+    </string-array>
+    <string-array name="date_filters">
+        <item>Any date</item>
+        <item>Today</item>
+        <item>Last 7 days</item>
+        <item>Last 30 days</item>
+    </string-array>
+</resources>

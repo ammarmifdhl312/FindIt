@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1F3A8A</color>
+    <color name="primary_container">#DBE4FF</color>
+    <color name="accent">#F59E0B</color>
+    <color name="lost">#B91C1C</color>
+    <color name="found">#15803D</color>
+    <color name="surface_grey">#EEF1F6</color>
+    <color name="icon">#475569</color>
+    <color name="icon_light">#94A3B8</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#111827</color>
+</resources>

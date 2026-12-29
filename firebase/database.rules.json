@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "items": {
+      ".read": "auth != null",
+      ".indexOn": ["createdAt", "category", "postedBy"],
+      "$itemId": {
+        ".write": "auth != null && (!data.exists() || data.child('postedBy').val() === auth.uid) && (!newData.exists() || newData.child('postedBy').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['postedBy', 'type', 'title', 'category', 'status']) && newData.child('status').val().matches(/^(open|claimed|returned)$/) && newData.child('type').val().matches(/^(lost|found)$/)"
+      }
+    },
+    "claims": {
+      ".read": "auth != null && (query.orderByChild === 'claimantId' || query.orderByChild === 'finderId') && query.equalTo === auth.uid",
+      ".indexOn": ["claimantId", "finderId"],
+      "$claimId": {
+        ".read": "auth != null && (data.child('claimantId').val() === auth.uid || data.child('finderId').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('finderId').val() === newData.parent().parent().child('items').child(newData.child('itemId').val()).child('postedBy').val() && ((newData.child('claimantId').val() === auth.uid && newData.child('finderId').val() !== auth.uid && newData.child('status').val() === 'pending') || (newData.child('finderId').val() === auth.uid && newData.child('status').val() === 'approved' && newData.child('tagId').isString() && root.child('qrTags').child(newData.child('tagId').val()).child('ownerId').val() === newData.child('claimantId').val()))) || (data.exists() && data.child('finderId').val() === auth.uid && (!newData.exists() || (newData.child('finderId').val() === auth.uid && newData.child('claimantId').val() === data.child('claimantId').val() && newData.child('itemId').val() === data.child('itemId').val() && newData.child('handoverCode').val() === data.child('handoverCode').val()))))",
+        ".validate": "newData.child('status').val().matches(/^(pending|approved|rejected)$/)"
+      }
+    },
+    "qrTags": {
+      ".read": "auth != null && query.orderByChild === 'ownerId' && query.equalTo === auth.uid",
+      ".indexOn": ["ownerId"],
+      "$tagId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('ownerId').val() === auth.uid) && (!newData.exists() || newData.child('ownerId').val() === auth.uid)"
+      }
+    },
+    "notifications": {
+      ".read": "auth != null && query.orderByChild === 'toUserId' && query.equalTo === auth.uid",
+      ".indexOn": ["toUserId", "sent"],
+      "$notificationId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('fromId').val() === auth.uid && newData.child('sent').val() === false) || (data.child('toUserId').val() === auth.uid && !newData.exists()))"
+      }
+    }
+  }
+}

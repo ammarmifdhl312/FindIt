@@ -1,0 +1,9 @@
+{
+  "name": "findit-push-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hantar push notification Find-It melalui Firebase Cloud Messaging",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}
